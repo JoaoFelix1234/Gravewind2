@@ -1,0 +1,23 @@
+join Rowan center
+I was wondering when you’d come.
+- Do you know where my dad went?
+Your father passed by here just before dusk.
+He didn’t walk like a man heading home.
+- What does that mean?
+It means he was listening.
+The graveyard has been restless. Some people hear it. Most don’t.
+If you're going to follow him, I have something you'll need
+But of course, I'm not going to give it to you for free
+Do you think you can do me a favor and help me clear the skeletons below
+- Yes
+	…Good.
+	They roam the edge of the village.
+	Put them down. All five.
+	join spearCharacter center
+	But before you go take this first.
+	You'll need it
+	Come back alive.
+	[signal arg="skeleton"]
+- No
+	Then go home.
+	The night doesn’t care about hesitation.

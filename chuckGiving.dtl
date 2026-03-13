@@ -1,0 +1,18 @@
+join chuck center
+You’re awake late, kid.
+- Have you seen my brother?
+	He passed through here before sunset.
+	Said he had work near the graveyard.
+	That place hasn’t been right lately....
+	- Is my dad going to be alright?
+		Listen—if you’re serious about finding him, don’t guess. Go talk to someone who pays attention.
+		Find Rowan Vex. Folks call him the Nightwatch.
+		He keeps notes on everything that happens after dark.
+		Rowan’s house is on the west side of the village.
+		And I’m done talking for tonight.
+		It’s getting late… I’ve got a door to lock and a hearth to mind.
+		Go on now. Follow the path, can't miss it.
+		[signal arg="find_brother"]
+	- Okay
+		Have a good day
+		[signal arg="end_talk"]

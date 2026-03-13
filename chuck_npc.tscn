@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://dd1e2xof2iejp"]
+
+[ext_resource type="Texture2D" uid="uid://3u1e5hxdwamj" path="res://Human-Worker-Red.png" id="1_q0gaj"]
+[ext_resource type="FontFile" uid="uid://bwu1emflccqlk" path="res://alagard.ttf" id="2_e6utb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6utb"]
+atlas = ExtResource("1_q0gaj")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_evpc0"]
+atlas = ExtResource("1_q0gaj")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47h1h"]
+atlas = ExtResource("1_q0gaj")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kihxh"]
+atlas = ExtResource("1_q0gaj")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q43nr"]
+atlas = ExtResource("1_q0gaj")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tvm6h"]
+atlas = ExtResource("1_q0gaj")
+region = Rect2(64, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hitr2"]
+atlas = ExtResource("1_q0gaj")
+region = Rect2(96, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwrxo"]
+atlas = ExtResource("1_q0gaj")
+region = Rect2(128, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0gaj"]
+atlas = ExtResource("1_q0gaj")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lnln"]
+atlas = ExtResource("1_q0gaj")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfbcv"]
+atlas = ExtResource("1_q0gaj")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whe8m"]
+atlas = ExtResource("1_q0gaj")
+region = Rect2(0, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eot7b"]
+atlas = ExtResource("1_q0gaj")
+region = Rect2(32, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1jlm"]
+atlas = ExtResource("1_q0gaj")
+region = Rect2(64, 192, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jtj6d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e6utb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_evpc0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47h1h")
+}],
+"loop": true,
+"name": &"e-walk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kihxh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q43nr")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tvm6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hitr2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hwrxo")
+}],
+"loop": true,
+"name": &"n-walk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0gaj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lnln")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hfbcv")
+}],
+"loop": true,
+"name": &"s-walk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_whe8m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eot7b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1jlm")
+}],
+"loop": true,
+"name": &"w-walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j1xmr"]
+radius = 29.4279
+
+[sub_resource type="LabelSettings" id="LabelSettings_evpc0"]
+font = ExtResource("2_e6utb")
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Chuck-npc" type="CharacterBody2D" unique_id=1967940234]
+
+[node name="Timer" type="Timer" parent="." unique_id=1469073286]
+autostart = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=887983186]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_jtj6d")
+animation = &"idle"
+
+[node name="chatDetection" type="Area2D" parent="." unique_id=1753450893]
+position = Vector2(26, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chatDetection" unique_id=2007210738]
+position = Vector2(-26, -4)
+shape = SubResource("CircleShape2D_j1xmr")
+
+[node name="InteractLabel" type="Label" parent="." unique_id=1525483262]
+z_index = 8
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -23.0
+offset_top = -15.0
+offset_right = 70.0
+grow_horizontal = 2
+scale = Vector2(0.5, 0.5)
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "E to Interact"
+label_settings = SubResource("LabelSettings_evpc0")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="chatDetection" to="." method="_on_chat_detection_body_entered"]
+[connection signal="body_exited" from="chatDetection" to="." method="_on_chat_detection_body_exited"]
